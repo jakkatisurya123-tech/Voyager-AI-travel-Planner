@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Voyager AI - Global AI-powered travel planning platform with 500+ destinations, real-time booking, and personalized recommendations.">
+    
+    <title>Voyager AI - Global Travel Intelligence Platform</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- ANIMATED LOADER -->
+    <div id="loader" class="loader-container">
+        <div class="loader-content">
+            <div class="animated-plane">✈</div>
+            <h1 class="loader-title">Voyager<span class="ai-text">AI</span></h1>
+            <p class="loader-subtitle">Global Travel Intelligence Network</p>
+            <div class="loader-bar">
+                <div class="loader-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <div class="main">
+        
+        <!-- NAVIGATION -->
+        <nav class="navbar" data-aos="fade-down" data-aos-duration="800">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <span class="brand-icon">🧭</span>
+                    <span class="brand-text">Voyager<strong>AI</strong></span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#explore" class="nav-link">Explore</a></li>
+                    <li><a href="#global" class="nav-link">Global</a></li>
+                    <li><a href="#features" class="nav-link">Features</a></li>
+                    <li><a href="#pricing" class="nav-link">Pricing</a></li>
+                    <li><a href="#testimonials" class="nav-link">Reviews</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- HERO SECTION -->
+        <section class="hero" data-aos="fade-up" data-aos-duration="1000">
+            <div class="hero-background">
+                <div class="gradient-orb orb-1"></div>
+                <div class="gradient-orb orb-2"></div>
+                <div class="gradient-orb orb-3"></div>
+            </div>
+            
+            <div class="hero-content">
+                <div class="badge" data-aos="zoom-in">🌍 Trusted by 2M+ Travelers Worldwide</div>
+                <h1 class="hero-title">
+                    <span class="title-line">Your Perfect Journey</span>
+                    <span class="title-line highlight">Awaits Discovery</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Experience the world's most intelligent travel planning platform powered by advanced AI. Discover 500+ curated destinations, real-time bookings, and personalized itineraries.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label">Destinations</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label">Countries</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">Support</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEARCH & FILTER SECTION -->
+        <section class="search-section" id="explore" data-aos="fade-up" data-aos-delay="200">
+            <div class="search-container">
+                <h2 class="section-title">Plan Your Adventure</h2>
+                
+                <div class="search-box">
+                    <div class="input-group">
+                        <label for="budget" class="input-label">💰 Budget (₹)</label>
+                        <input type="number" id="budget" class="form-input" placeholder="Enter your budget in Rupees" min="0">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="type" class="input-label">🎯 Destination Type</label>
+                        <select id="type" class="form-select">
+                            <option value="all">All Destinations</option>
+                            <option value="beach">🏖️ Beach Paradise</option>
+                            <option value="mountain">⛰️ Mountain Escape</option>
+                            <option value="city">🏙️ City Explorer</option>
+                            <option value="spiritual">🕉️ Spiritual Journey</option>
+                            <option value="adventure">🗻 Adventure Seeker</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="start-point" class="input-label">📍 Starting Point</label>
+                        <select id="start-point" class="form-select">
+                            <option value="airport">✈️ Airport</option>
+                            <option value="station">🚂 Railway Station</option>
+                            <option value="bus-stand">🚌 Bus Stand</option>
+                            <option value="city-center">🏢 City Center</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="transport" class="input-label">🚗 Transport Mode</label>
+                        <select id="transport" class="form-select">
+                            <option value="all">Any Transport</option>
+                            <option value="flight">✈️ Flight</option>
+                            <option value="train">🚂 Train</option>
+                            <option value="bus">🚌 Bus</option>
+                            <option value="car">🚗 Car Rental</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="trip-days" class="input-label">📆 Trip Days</label>
+                        <input type="number" id="trip-days" class="form-input" placeholder="Enter number of days (min 5)" min="1" value="5">
+                    </div>
+
+                    <button onclick="planTrip()" class="btn-primary">
+                        <span class="btn-text">Generate My Plan</span>
+                        <span class="btn-icon">→</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESULTS SECTION -->
+        <section class="results-section">
+            <div id="itinerary" class="itinerary-container"></div>
+            <div id="results" class="cards-grid"></div>
+        </section>
+
+        <!-- GLOBAL COVERAGE SECTION -->
+        <section class="global-section" id="global" data-aos="fade-up">
+            <div class="global-container">
+                <h2 class="section-title">Global Coverage</h2>
+                <p class="section-subtitle">Explore the world with our extensive network</p>
+                
+                <div class="coverage-grid">
+                    <div class="coverage-card" data-aos="zoom-in" data-aos-delay="100">
+                        <div class="coverage-icon">🌏</div>
+                        <h3>50+ Countries</h3>
+                        <p>Spanning across Asia, Europe, Americas, Africa & Oceania</p>
+                    </div>
+                    <div class="coverage-card" data-aos="zoom-in" data-aos-delay="150">
+                        <div class="coverage-icon">🏙️</div>
+                        <h3>150+ Cities</h3>
+                        <p>From bustling metros to charming hidden gems</p>
+                    </div>
+                    <div class="coverage-card" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="coverage-icon">🏨</div>
+                        <h3>10,000+ Hotels</h3>
+                        <p>Premium to budget accommodations worldwide</p>
+                    </div>
+                    <div class="coverage-card" data-aos="zoom-in" data-aos-delay="250">
+                        <div class="coverage-icon">🍽️</div>
+                        <h3>5,000+ Restaurants</h3>
+                        <p>Local to international dining experiences</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADVANCED FEATURES SECTION -->
+        <section class="features-section" id="features" data-aos="fade-up" data-aos-delay="300">
+            <div class="features-container">
+                <h2 class="section-title">Powerful Features</h2>
+                <p class="section-subtitle">Everything you need for perfect travel planning</p>
+                
+                <div class="advanced-features-grid">
+                    <div class="adv-feature-card" data-aos="flip-left" data-aos-delay="100">
+                        <div class="feature-gradient gradient-purple"></div>
+                        <div class="feature-icon">🤖</div>
+                        <h3>AI Recommendations</h3>
+                        <p>Machine learning algorithms that understand your travel preferences and suggest perfect matches</p>
+                    </div>
+                    
+                    <div class="adv-feature-card" data-aos="flip-left" data-aos-delay="150">
+                        <div class="feature-gradient gradient-cyan"></div>
+                        <div class="feature-icon">💰</div>
+                        <h3>Smart Budget Tools</h3>
+                        <p>Real-time pricing, cost optimization, and detailed budget breakdown by category</p>
+                    </div>
+                    
+                    <div class="adv-feature-card" data-aos="flip-left" data-aos-delay="200">
+                        <div class="feature-gradient gradient-pink"></div>
+                        <div class="feature-icon">📅</div>
+                        <h3>Dynamic Itineraries</h3>
+                        <p>AI-generated day-by-day plans with flexible scheduling and customization options</p>
+                    </div>
+                    
+                    <div class="adv-feature-card" data-aos="flip-left" data-aos-delay="250">
+                        <div class="feature-gradient gradient-green"></div>
+                        <div class="feature-icon">🎯</div>
+                        <h3>Personalization</h3>
+                        <p>Tailored experiences based on interests, travel style, and previous trip data</p>
+                    </div>
+
+                    <div class="adv-feature-card" data-aos="flip-left" data-aos-delay="300">
+                        <div class="feature-gradient gradient-orange"></div>
+                        <div class="feature-icon">🗺️</div>
+                        <h3>Real-time Maps</h3>
+                        <p>Interactive maps with live traffic, weather, and activity suggestions</p>
+                    </div>
+
+                    <div class="adv-feature-card" data-aos="flip-left" data-aos-delay="350">
+                        <div class="feature-gradient gradient-blue"></div>
+                        <div class="feature-icon">📱</div>
+                        <h3>Mobile App</h3>
+                        <p>Offline access, push notifications, and on-the-go adjustments</p>
+                    </div>
+
+                    <div class="adv-feature-card" data-aos="flip-left" data-aos-delay="400">
+                        <div class="feature-gradient gradient-red"></div>
+                        <div class="feature-icon">🔐</div>
+                        <h3>Secure Booking</h3>
+                        <p>End-to-end encryption and fraud protection for all transactions</p>
+                    </div>
+
+                    <div class="adv-feature-card" data-aos="flip-left" data-aos-delay="450">
+                        <div class="feature-gradient gradient-teal"></div>
+                        <div class="feature-icon">🌐</div>
+                        <h3>Global Support</h3>
+                        <p>24/7 multilingual support available in 30+ languages</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRICING SECTION -->
+        <section class="pricing-section" id="pricing" data-aos="fade-up" data-aos-delay="350">
+            <div class="pricing-container">
+                <h2 class="section-title">Pricing Plans</h2>
+                <p class="section-subtitle">Choose the perfect plan for your travel needs</p>
+                
+                <div class="pricing-grid">
+                    <div class="pricing-card basic" data-aos="zoom-in" data-aos-delay="100">
+                        <div class="price-header">
+                            <h3>Explorer</h3>
+                            <div class="price">Free</div>
+                        </div>
+                        <ul class="price-features">
+                            <li>✓ Basic destination search</li>
+                            <li>✓ Simple itineraries</li>
+                            <li>✓ Limited filters</li>
+                            <li>✗ Priority support</li>
+                            <li>✗ Custom recommendations</li>
+                        </ul>
+                        <button class="btn-secondary">Get Started</button>
+                    </div>
+
+                    <div class="pricing-card professional active" data-aos="zoom-in" data-aos-delay="150">
+                        <div class="popular-badge">Most Popular</div>
+                        <div class="price-header">
+                            <h3>Voyager</h3>
+                            <div class="price">₹499<span>/month</span></div>
+                        </div>
+                        <ul class="price-features">
+                            <li>✓ Advanced AI recommendations</li>
+                            <li>✓ Unlimited itineraries</li>
+                            <li>✓ All filters & preferences</li>
+                            <li>✓ Priority email support</li>
+                            <li>✓ Exclusive deals</li>
+                        </ul>
+                        <button class="btn-primary">Subscribe Now</button>
+                    </div>
+
+                    <div class="pricing-card premium" data-aos="zoom-in" data-aos-delay="200">
+                        <div class="price-header">
+                            <h3>Navigator</h3>
+                            <div class="price">₹999<span>/month</span></div>
+                        </div>
+                        <ul class="price-features">
+                            <li>✓ Everything in Voyager</li>
+                            <li>✓ 24/7 concierge support</li>
+                            <li>✓ Personal travel advisor</li>
+                            <li>✓ VIP perks & upgrades</li>
+                            <li>✓ Group travel planning</li>
+                        </ul>
+                        <button class="btn-secondary">Subscribe Now</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS SECTION -->
+        <section class="testimonials-section" id="testimonials" data-aos="fade-up" data-aos-delay="400">
+            <div class="testimonials-container">
+                <h2 class="section-title">Loved by Travelers</h2>
+                <p class="section-subtitle">See what our community says about Voyager AI</p>
+                
+                <div class="testimonials-grid">
+                    <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                        <p class="testimonial-text">"Voyager AI completely changed how I plan my trips. The recommendations are spot-on and I've saved so much money!"</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">😊</div>
+                            <div>
+                                <h4>Sarah Mitchell</h4>
+                                <p>Adventure Blogger</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card" data-aos="fade-up" data-aos-delay="150">
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                        <p class="testimonial-text">"The best travel planning tool I've ever used. The AI understands my preferences perfectly and saves me hours of research."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">🧔</div>
+                            <div>
+                                <h4>Raj Kumar</h4>
+                                <p>Corporate Executive</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="stars">⭐⭐⭐⭐⭐</div>
+                        <p class="testimonial-text">"Amazing experience! The customer support is incredible and helped me plan a flawless family vacation."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">👩</div>
+                            <div>
+                                <h4>Emma Johnson</h4>
+                                <p>Family Travel Enthusiast</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STATISTICS SECTION -->
+        <section class="stats-section" data-aos="fade-up" data-aos-delay="450">
+            <div class="stats-container">
+                <div class="stat-box" data-aos="zoom-in" data-aos-delay="100">
+                    <h3 class="stat-value">2M+</h3>
+                    <p class="stat-name">Active Users</p>
+                </div>
+                <div class="stat-box" data-aos="zoom-in" data-aos-delay="150">
+                    <h3 class="stat-value">500+</h3>
+                    <p class="stat-name">Destinations</p>
+                </div>
+                <div class="stat-box" data-aos="zoom-in" data-aos-delay="200">
+                    <h3 class="stat-value">50+</h3>
+                    <p class="stat-name">Countries</p>
+                </div>
+                <div class="stat-box" data-aos="zoom-in" data-aos-delay="250">
+                    <h3 class="stat-value">98%</h3>
+                    <p class="stat-name">Satisfaction</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CALL TO ACTION SECTION -->
+        <section class="cta-section" data-aos="fade-up" data-aos-delay="500">
+            <div class="cta-content">
+                <h2>Ready to Plan Your Next Adventure?</h2>
+                <p>Join millions of travelers who are discovering amazing destinations with Voyager AI</p>
+                <div class="cta-buttons">
+                    <button class="btn-primary btn-lg">
+                        <span>Start Planning Now</span>
+                        <span>→</span>
+                    </button>
+                    <button class="btn-secondary btn-lg">Learn More</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- POLICIES & INFORMATION SECTION -->
+        <section class="policies-section" data-aos="fade-up" data-aos-delay="550">
+            <div class="policies-container">
+                <h2 class="section-title">Important Information & Policies</h2>
+                <p class="section-subtitle">Your trust is our priority</p>
+                
+                <div class="policies-grid">
+                    <div class="policy-card">
+                        <div class="policy-icon">🎯</div>
+                        <h3>Budget Guidelines</h3>
+                        <p>Enter a realistic budget in Indian Rupees (₹). Budget includes accommodation, food, transport, and activities. Actual costs may vary based on seasonal rates and personal preferences.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <div class="policy-icon">🚀</div>
+                        <h3>Destination Selection</h3>
+                        <p>Choose a destination type that matches your interests. All recommended destinations are curated based on your budget and preferences. Availability may vary by season.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <div class="policy-icon">📅</div>
+                        <h3>Travel Duration</h3>
+                        <p>Minimum 2-day trips recommended. Some destinations require specific travel seasons for best experience. Plan accordingly and book in advance during peak seasons.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <div class="policy-icon">🎫</div>
+                        <h3>Bookings & Reservations</h3>
+                        <p>Provided booking links are third-party services. Always verify rates, cancellation policies, and check customer reviews before confirming. We are not responsible for third-party services.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <div class="policy-icon">🔒</div>
+                        <h3>Travel Documents</h3>
+                        <p>Ensure your passport, visa, travel insurance, and ID are valid and up-to-date. Check with respective embassies for international travel requirements.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <div class="policy-icon">⚠️</div>
+                        <h3>Health & Safety</h3>
+                        <p>Consult your doctor for necessary vaccinations before traveling. Follow local safety guidelines and respect cultural norms at spiritual destinations. Travel during daylight hours when possible.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <div class="policy-icon">💳</div>
+                        <h3>Payment & Refunds</h3>
+                        <p>Costs are estimates only. Actual expenses may differ. Read cancellation policies carefully before booking. We are not liable for service cancellations or refunds.</p>
+                    </div>
+
+                    <div class="policy-card">
+                        <div class="policy-icon">📞</div>
+                        <h3>Disclaimer</h3>
+                        <p>This is an AI-based travel planning tool. All recommendations are suggestions only. We are not responsible for travel mishaps, accidents, or unforeseen circumstances. Travel at your own risk.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer" data-aos="fade-up">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Voyager<strong>AI</strong></h4>
+                    <p>Global travel intelligence platform powered by advanced AI, serving 2M+ travelers worldwide.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">f</a>
+                        <a href="#" class="social-link">𝕏</a>
+                        <a href="#" class="social-link">📷</a>
+                        <a href="#" class="social-link">▶</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h5>Product</h5>
+                    <ul>
+                        <li><a href="#explore">Plan Trip</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#">Mobile App</a></li>
+                        <li><a href="#">API Docs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h5>Company</h5>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h5>Legal</h5>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Voyager AI Global. All rights reserved. | Connecting Travelers Worldwide 🌍</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="destination.js"></script>
+    <script src="script.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <script>
+        AOS.init({
+            duration: 800,
+            easing: 'ease-out-cubic',
+            once: true,
+            offset: 100
+        });
+    </script>
+
+
+
+                    <div class="policy-card">
+                        <div class="policy-icon">📞</div>
+                        <h3>Disclaimer</h3>
+                        <p>This is an AI-based travel planning tool. All recommendations are suggestions only. We are not responsible for travel mishaps, accidents, or unforeseen circumstances. Travel at your own risk.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer" data-aos="fade-up">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Voyager<strong>AI</strong></h4>
+                    <p>Redefining travel planning through artificial intelligence and personalized experiences.</p>
+                </div>
+                <div class="footer-section">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="#explore">Plan Trip</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#policies">Policies</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h5>Legal</h5>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Voyager AI. All rights reserved. | Crafted with 💙 for wanderers</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="destination.js"></script>
+    <script src="script.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <script>
+        AOS.init({
+            duration: 800,
+            easing: 'ease-out-cubic',
+            once: true,
+            offset: 100
+        });
+    </script>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="payment-modal">
+        <div class="payment-modal-content" onclick="event.stopPropagation()">
+            <span class="payment-modal-close" onclick="closePaymentModal()">&times;</span>
+            <h2 class="payment-modal-title">Subscribe to Plan</h2>
+            <div class="payment-modal-body">
+                <p class="payment-modal-price">₹499/month</p>
+                <form class="payment-form">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="john@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Card Number</label>
+                        <input type="text" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label>Expiry Date</label>
+                            <input type="text" placeholder="MM/YY" maxlength="5" required>
+                        </div>
+                        <div class="form-group half">
+                            <label>CVV</label>
+                            <input type="text" placeholder="123" maxlength="3" required>
+                        </div>
+                    </div>
+                    <label class="checkbox">
+                        <input type="checkbox" checked>
+                        I agree to the Terms & Conditions
+                    </label>
+                </form>
+            </div>
+            <div class="payment-modal-footer">
+                <button class="payment-modal-btn cancel-btn" onclick="closePaymentModal()">Cancel</button>
+                <button class="payment-modal-btn confirm-btn payment-confirm-btn" onclick="processPayment(event)">Proceed to Payment</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
